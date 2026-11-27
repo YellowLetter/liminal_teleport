@@ -57,6 +57,10 @@ public sealed class BlinkWeapon : TeleportWeapon
 		var hullCenter = Vector3.Up * (player.Controller.CurrentHeight * 0.5f);
 		var body = player.Controller.BodyBox( 1, 1 );
 
+		if ( !face.StartedSolid && eye.Forward.z >= -0.08f
+			&& TryFindAimedLedge( player, trace, range, body, face, out landing ) )
+			return true;
+
 		// If the aim ray ends in open air, the player can arrive at the range limit and fall.
 		if ( !face.Hit && !face.StartedSolid )
 		{
@@ -86,12 +90,50 @@ public sealed class BlinkWeapon : TeleportWeapon
 		float inset = (MathF.Abs( outward.x ) * body.Size.x + MathF.Abs( outward.y ) * body.Size.y) * 0.5f + 4f;
 		var exterior = face.HitPosition + outward * (inset + 2f);
 
-		if ( eye.Forward.z >= 0.05f && TryFindLedge( player, trace, range, body, exterior, outward * (2f * inset + 2f), out landing ) )
-			return true;
-
 		var feet = exterior - hullCenter;
 		var floor = trace.Ray( exterior, exterior + Vector3.Down * 2048f ).Run();
 		return TryFindAirLanding( player, trace, range, body, hullCenter, feet, floor, out landing );
+	}
+
+	private bool TryFindAimedLedge( Player player, SceneTrace trace, float range, BBox body, SceneTraceResult face, out Landing landing )
+	{
+		if ( TryFindLedgeAtFace( player, trace, range, body, face, out landing ) )
+			return true;
+
+		var eye = player.EyeTransform;
+		var forward = eye.Forward;
+		var lower = -eye.Rotation.Up * 0.035f;
+		var side = eye.Rotation.Right * 0.025f;
+		// Probe just below and beside the crosshair for a lip the center ray skimmed.
+		Span<Vector3> offsets = stackalloc Vector3[] { lower, side, -side, lower + side, lower - side };
+		float furthest = face.Hit ? MathF.Min( range, face.Distance + 24f ) : range;
+
+		foreach ( var offset in offsets )
+		{
+			var direction = (forward + offset).Normal;
+			var hint = trace.Ray( eye.Position, eye.Position + direction * furthest ).Run();
+			if ( !hint.Hit || hint.StartedSolid || hint.HitPosition.z < player.Controller.WorldPosition.z + 16f )
+				continue;
+
+			if ( TryValidateLanding( player, trace, range, hint, null, out landing )
+				|| TryFindLedgeAtFace( player, trace, range, body, hint, out landing ) )
+				return true;
+		}
+
+		return false;
+	}
+
+	private bool TryFindLedgeAtFace( Player player, SceneTrace trace, float range, BBox body, SceneTraceResult face, out Landing landing )
+	{
+		landing = default;
+		if ( !face.Hit || face.StartedSolid || MathF.Abs( face.Normal.z ) > 0.25f
+			|| face.HitPosition.z < player.Controller.WorldPosition.z + 8f )
+			return false;
+
+		var outward = face.Normal.WithZ( 0 ).Normal;
+		float inset = (MathF.Abs( outward.x ) * body.Size.x + MathF.Abs( outward.y ) * body.Size.y) * 0.5f + 4f;
+		var exterior = face.HitPosition + outward * (inset + 2f);
+		return TryFindLedge( player, trace, range, body, exterior, outward * (2f * inset + 2f), out landing );
 	}
 
 	private bool TryFindRangeFloor( Player player, SceneTrace trace, float range, Vector3 floorPoint, out Landing landing )
