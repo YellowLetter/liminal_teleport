@@ -11,6 +11,7 @@ public sealed class TeleportCooldown : Component
 	[Sync( SyncFlags.FromHost )] private TimeUntil Ends { get; set; }
 
 	internal float Remaining => MathF.Max( 0, Ends.Relative );
+	internal float Elapsed => Duration - Ends.Relative;
 
 	internal void Begin( float duration )
 	{

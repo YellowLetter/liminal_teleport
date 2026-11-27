@@ -1,0 +1,77 @@
+{
+  "RootObject": {
+    "__guid": "97790557-b313-4fe2-b572-b88cbbb1be6d",
+    "__version": 2,
+    "Name": "Recall",
+    "Enabled": true,
+    "NetworkMode": 1,
+    "NetworkOrphaned": 1,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "LiminalTeleport.RecallWeapon",
+        "__guid": "2636e68b-31c6-415b-a1ea-f15d93ecad4b",
+        "__enabled": true,
+        "DisplayName": "Recall",
+        "DeployTime": 0,
+        "HoldType": "none",
+        "PrimaryAutomatic": false,
+        "PrimaryDelay": 0,
+        "SecondaryAutomatic": false,
+        "SecondaryDelay": 0.15,
+        "UsableByNpcs": false,
+        "UsesAmmo": false,
+        "UsesClips": false,
+        "DroppedGameObject": {
+          "_type": "gameobject",
+          "go": "750ceabc-2e0d-449c-9460-2ac5ac10a924"
+        }
+      },
+      {
+        "__type": "Sandbox.Rigidbody",
+        "__guid": "554e86af-0db1-49bf-a42c-f4712c1d7770",
+        "__enabled": true,
+        "MassOverride": 1
+      },
+      {
+        "__type": "Sandbox.BoxCollider",
+        "__guid": "64359ad8-6e4e-4f0b-9d86-d5a3d0f76f93",
+        "__enabled": true,
+        "Scale": "12,12,9"
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "750ceabc-2e0d-449c-9460-2ac5ac10a924",
+        "__version": 2,
+        "Name": "Pickup preview",
+        "Enabled": true,
+        "Scale": "0.4,0.4,0.4",
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.SkinnedModelRenderer",
+            "__guid": "201fe5ae-8393-4fae-bd17-76ad0e2e86fe",
+            "__enabled": true,
+            "BodyGroups": 21,
+            "Model": {
+              "Id": "15671037-746f-4238-a9d8-1cb41b45be92",
+              "Path": "weapons/shared/first_person/v_first_person_arms_human.vmdl"
+            },
+            "Sequence": {
+              "Name": "Punching_Pose",
+              "Looping": true,
+              "Blending": false
+            },
+            "UseAnimGraph": false
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

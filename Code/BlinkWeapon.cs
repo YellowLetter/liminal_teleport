@@ -16,32 +16,7 @@ public sealed class BlinkWeapon : TeleportWeapon
 	protected override float MaxDistance => BlinkSettings.Distance;
 	protected override float CooldownSeconds => BlinkSettings.Cooldown;
 
-	protected override void CreateViewModel()
-	{
-		if ( Application.IsDedicatedServer || Owner is not { IsLocalPlayer: true } || ViewModel.IsValid() )
-			return;
-
-		// Local clients can use the stock arms even when the host is running an unpublished addon.
-		var arms = new GameObject( GameObject, false, "Blink viewmodel" );
-		arms.NetworkMode = NetworkMode.Never;
-		arms.Flags |= GameObjectFlags.NotSaved;
-		arms.Tags.Add( "firstperson" );
-
-		var renderer = arms.AddComponent<SkinnedModelRenderer>();
-		renderer.Model = Model.Load( "weapons/shared/first_person/v_first_person_arms_human.vmdl" );
-		renderer.BodyGroups = 21;
-		renderer.RenderType = ModelRenderer.ShadowRenderType.Off;
-		renderer.RenderOptions.Game = false;
-		renderer.RenderOptions.Overlay = true;
-		renderer.UseAnimGraph = false;
-
-		var hands = arms.AddComponent<BlinkViewModel>();
-		hands.Renderer = renderer;
-		hands.MovementBob = true;
-
-		ViewModel = arms;
-		arms.Enabled = true;
-	}
+	protected override void CreateViewModel() => CreateHandViewModel( "Blink viewmodel" );
 
 	protected override SceneTraceResult FindGround( Player player, SceneTrace trace, float range )
 	{
@@ -219,23 +194,21 @@ public sealed class BlinkWeapon : TeleportWeapon
 
 	protected override void OnTeleportAccepted( Vector3 departure, Vector3 destination ) => PlayTeleportSounds( departure, destination );
 
-	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
-	private static void PlayTeleportSounds( Vector3 departure, Vector3 destination )
-	{
-		if ( Application.IsDedicatedServer )
-			return;
-
-		const string sound = "weapons/blink/blink_teleport.sound";
-		Sound.Play( sound, departure );
-		Sound.Play( sound, destination );
-	}
-
 	public override void DrawHud( Painter painter, Vector2 crosshair )
 	{
 		base.DrawHud( painter, crosshair );
+		var player = Owner;
+		if ( SpawnMenuHost.IsOpen || !IsEquippedBy( player ) )
+			return;
+
 		float fade = 1f - Math.Clamp( (float)_timeSinceFlash / 0.18f, 0, 1 );
 		if ( fade > 0 )
 			painter.Texture( Texture.White, painter.Bounds, Color.White.WithAlpha( 0.36f * fade * fade ) );
+
+		TeleportHud.DrawLine( painter, 0, "Left-click · Blink" );
+		float remaining = GetCooldown( player )?.Remaining ?? 0f;
+		if ( remaining > 0f )
+			TeleportHud.DrawLine( painter, 1, $"Cooling down · {MathF.Ceiling( remaining )}s" );
 	}
 
 	private static float GetFlip( float duration, float remaining )

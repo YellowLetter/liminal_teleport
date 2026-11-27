@@ -1,0 +1,9 @@
+{
+  "Prefab": "weapons/recall/recall.prefab",
+  "Title": "Recall",
+  "Description": "Right-click to anchor your current position. Left-click to return before the anchor expires.",
+  "Category": "Weapon/Liminal Teleport",
+  "IncludeCode": true,
+  "__references": [],
+  "__version": 0
+}
