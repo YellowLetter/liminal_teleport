@@ -9,6 +9,8 @@ internal sealed class LiminalWeaponsMenu : GameObjectSystem<LiminalWeaponsMenu>
 {
 	private const string Label = "Liminal Teleport";
 	private const string Category = "Weapon/Liminal Teleport";
+	private const string BlinkIcon = "weapons/blink/blink-icon.png";
+	private const string RecallIcon = "weapons/recall/recall-icon.png";
 
 	public LiminalWeaponsMenu( Scene scene ) : base( scene )
 	{
@@ -19,6 +21,19 @@ internal sealed class LiminalWeaponsMenu : GameObjectSystem<LiminalWeaponsMenu>
 	{
 		if ( !SpawnMenuHost.IsOpen || SpawnMenuHost.GetActiveMode() is not SpawnMenu menu )
 			return;
+
+		foreach ( var tile in menu.Descendants.OfType<SpawnMenuIcon>() )
+		{
+			switch ( tile.Ident )
+			{
+				case "entity:weapons/blink/blink.sent":
+					tile.Icon = BlinkIcon;
+					break;
+				case "entity:weapons/recall/recall.sent":
+					tile.Icon = RecallIcon;
+					break;
+			}
+		}
 
 		var weapons = menu.Descendants.OfType<WeaponsPage>().FirstOrDefault();
 		var tree = weapons?.Descendants.OfType<TreeView<BaseSpawnMenu.SpawnMenuOption>>().FirstOrDefault();
