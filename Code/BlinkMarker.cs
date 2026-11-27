@@ -99,9 +99,11 @@ internal sealed class BlinkMarker
 
 		var glyph = _upright.GetComponent<SpriteRenderer>( true );
 		glyph.Sprite = _anchorSymbol ??= CreateSprite( Artwork.AnchorGlyph );
+		glyph.Billboard = SpriteRenderer.BillboardMode.YOnly;
 		glyph.Size = new Vector2( 26f, 26f );
 		glyph.Color = _floor.Color;
 		_upright.WorldPosition = point + Vector3.Up * (22f + 2f * MathF.Sin( Time.Now * 2.4f ));
+		_upright.WorldRotation = Rotation.Identity;
 
 		if ( _guide.IsValid() )
 			_guide.Enabled = false;
