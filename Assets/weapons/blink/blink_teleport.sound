@@ -1,0 +1,16 @@
+{
+  "UI": false,
+  "Volume": "0.8",
+  "Pitch": "1",
+  "Sounds": [
+    {
+      "Id": "05585c9f-f654-4449-9fbf-20fa04f54cd2",
+      "Path": "weapons/blink/blink_teleport.vsnd"
+    }
+  ],
+  "OcclusionEnabled": true,
+  "DistanceAttenuation": true,
+  "Distance": 1600,
+  "__references": [],
+  "__version": 1
+}

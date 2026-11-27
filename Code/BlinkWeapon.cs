@@ -175,6 +175,19 @@ public sealed class BlinkWeapon : TeleportWeapon
 
 	protected override void OnTeleported() => _timeSinceFlash = 0;
 
+	protected override void OnTeleportAccepted( Vector3 departure, Vector3 destination ) => PlayTeleportSounds( departure, destination );
+
+	[Rpc.Broadcast( NetFlags.HostOnly | NetFlags.Reliable )]
+	private static void PlayTeleportSounds( Vector3 departure, Vector3 destination )
+	{
+		if ( Application.IsDedicatedServer )
+			return;
+
+		const string sound = "weapons/blink/blink_teleport.sound";
+		Sound.Play( sound, departure );
+		Sound.Play( sound, destination );
+	}
+
 	public override void DrawHud( Painter painter, Vector2 crosshair )
 	{
 		base.DrawHud( painter, crosshair );

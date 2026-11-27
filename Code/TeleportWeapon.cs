@@ -14,6 +14,7 @@ public abstract class TeleportWeapon : BaseSandboxWeapon
 	protected abstract float CooldownSeconds { get; }
 	protected abstract SceneTraceResult FindGround( Player player, SceneTrace trace, float range );
 	protected virtual void OnTeleported() { }
+	protected virtual void OnTeleportAccepted( Vector3 departure, Vector3 destination ) { }
 
 	protected bool IsEquippedBy( Player player )
 	{
@@ -117,6 +118,7 @@ public abstract class TeleportWeapon : BaseSandboxWeapon
 			cooldown.Begin( CooldownSeconds );
 		}
 
+		OnTeleportAccepted( player.WorldPosition, landing.Feet );
 		using ( Rpc.FilterInclude( Rpc.Caller ) )
 			ApplyTeleport( player.GameObject, landing.Feet );
 	}
