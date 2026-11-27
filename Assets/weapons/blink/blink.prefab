@@ -1,0 +1,75 @@
+{
+  "RootObject": {
+    "__guid": "bd613739-b38a-422c-9462-21b98d2a32af",
+    "__version": 2,
+    "Name": "Blink",
+    "Enabled": true,
+    "NetworkMode": 1,
+    "NetworkOrphaned": 1,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "LiminalTeleport.BlinkWeapon",
+        "__guid": "76109620-8339-4112-a459-9e1e5c75390e",
+        "__enabled": true,
+        "DisplayName": "Blink",
+        "DeployTime": 0,
+        "HoldType": "none",
+        "PrimaryAutomatic": false,
+        "PrimaryDelay": 0,
+        "UsableByNpcs": false,
+        "UsesAmmo": false,
+        "UsesClips": false,
+        "DroppedGameObject": {
+          "_type": "gameobject",
+          "go": "6634733c-74e3-4d51-974c-46c564955a21"
+        }
+      },
+      {
+        "__type": "Sandbox.Rigidbody",
+        "__guid": "c2c33381-2e3e-48bd-ae4b-a3fdf918c77b",
+        "__enabled": true,
+        "MassOverride": 1
+      },
+      {
+        "__type": "Sandbox.BoxCollider",
+        "__guid": "7f8961fd-36b9-425e-a0a3-83dbf6f887df",
+        "__enabled": true,
+        "Scale": "12,12,9"
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "6634733c-74e3-4d51-974c-46c564955a21",
+        "__version": 2,
+        "Name": "Pickup preview",
+        "Enabled": true,
+        "Scale": "0.4,0.4,0.4",
+        "NetworkMode": 2,
+        "Components": [
+          {
+            "__type": "Sandbox.SkinnedModelRenderer",
+            "__guid": "fa6bbca5-9924-43a7-951c-74c842f60524",
+            "__enabled": true,
+            "BodyGroups": 21,
+            "Model": {
+              "Id": "15671037-746f-4238-a9d8-1cb41b45be92",
+              "Path": "weapons/shared/first_person/v_first_person_arms_human.vmdl"
+            },
+            "Sequence": {
+              "Name": "Punching_Pose",
+              "Looping": true,
+              "Blending": false
+            },
+            "UseAnimGraph": false
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "__references": [],
+  "__version": 2
+}

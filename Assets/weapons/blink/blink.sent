@@ -1,0 +1,9 @@
+{
+  "Prefab": "weapons/blink/blink.prefab",
+  "Title": "Blink",
+  "Description": "Teleport to a visible landing spot. Aim and press primary attack.",
+  "Category": "Weapon/Liminal Teleport",
+  "IncludeCode": true,
+  "__references": [],
+  "__version": 0
+}
